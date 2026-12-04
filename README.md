@@ -1,7 +1,7 @@
 # ojhub-darwin
   
 iOS-клиент для сайта Object Hub на Swift + UIKit. Порт [ojhub-dalvik](https://github.com/Free-Object-Hub/ojhub-dalvik), вместо Android Views используется UIKit  
-Состояние: голый прототип готовится к тестированию сборки на GitHub Actions  
+Состояние: Прототип был протестирован через GitHub Actions и исправлен до состояния "компилируется"
   
 ## Философия
   
@@ -29,12 +29,10 @@ iOS-клиент для сайта Object Hub на Swift + UIKit. Порт [ojhu
 - Осознание что это чистый вайбкод  
   
 ## Сборка
-  
-1. File -> New -> Project -> App (UIKit, Swift)  
-2. Убери storyboard и ключ `UIMainStoryboardFile` из Info.plist, окно создаётся в AppDelegate  
-3. Перетащи все `.swift` из `Sources/OjHub/` в проект  
-4. Build Settings -> Objective-C Bridging Header -> `OjHub-Bridging-Header.h` (нужен для CommonCrypto, на нём считается SHA-256 для ALTCHA)  
-5. Собрать  
+По самым лучшим традициям далвика, всё собирается без IDE строго в CLI  
+
+1. chmod +x build.sh
+2. build.sh run - сразу запустит в iOS симуляторе
   
 ## Архитектура
   
