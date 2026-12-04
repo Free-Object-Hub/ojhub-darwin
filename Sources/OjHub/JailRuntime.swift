@@ -29,10 +29,6 @@ enum JailRuntime {
 		return J
 	}
 
-	static func activeId() -> Int {
-		return activeId
-	}
-
 	static func active() -> JailContext? {
 		return Jexec(activeId)
 	}
