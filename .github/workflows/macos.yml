@@ -1,0 +1,13 @@
+name: macOS Shell
+
+on:
+  workflow_dispatch:
+
+jobs:
+  shell:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start SSH session
+        uses: mxschmitt/action-tmate@v3
