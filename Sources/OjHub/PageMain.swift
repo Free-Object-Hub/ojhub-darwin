@@ -21,7 +21,7 @@ enum PageMain {
 		col.addArrangedSubview(icon)
 
 		let t = UILabel()
-		t.text = "OjHub UIKit: Early Alpha"
+		t.text = "OjHub Darwin: Early Alpha"
 		t.font = .systemFont(ofSize: 20, weight: .medium)
 		t.textAlignment = .center
 		col.addArrangedSubview(t)
