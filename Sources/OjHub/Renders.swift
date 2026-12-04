@@ -260,7 +260,7 @@ enum Renders {
 		if shown == 0 && page == 0 {
 			let t = UILabel()
 			t.text = "Комментариев пока нет"
-			t.isLayoutMarginsRelativeArrangement = true
+			//t.isLayoutMarginsRelativeArrangement = true
 			col.addArrangedSubview(t)
 			return
 		}
