@@ -13,8 +13,8 @@ enum PageMain {
 		col.spacing = 8
 		col.translatesAutoresizingMaskIntoConstraints = false
 
-		let icon = UIView()
-		icon.backgroundColor = Theme.purple
+		let icon = UIImageView(image: UIImage(named: "Logo"))
+		icon.contentMode = .scaleAspectFit
 		icon.translatesAutoresizingMaskIntoConstraints = false
 		icon.widthAnchor.constraint(equalToConstant: Dp.dp(48)).isActive = true
 		icon.heightAnchor.constraint(equalToConstant: Dp.dp(48)).isActive = true
