@@ -109,50 +109,6 @@ enum Renders {
 		return "больше года назад"
 	}
 
-	static func likeBar(_ J: JailContext, _ box: UIStackView, _ id: Int,
-						_ likes: Int, _ disls: Int, _ sendType: Int, _ stateCh: Int) {
-		box.arrangedSubviews.forEach { $0.removeFromSuperview() }
-		box.axis = .horizontal
-		box.spacing = 8
-
-		let ch = LikesState.chIdToStr[stateCh]
-		let mine = ch == nil ? 0 : LikesState.get(ch!, id)
-
-		let l = UIButton(type: .system)
-		l.setTitle("+ \(likes)", for: .normal)
-		if mine == -1 { l.setTitleColor(Theme.green, for: .normal) }
-		l.onTap {
-			vote(J, box, id, sendType, stateCh, 0)
-		}
-
-		let d = UIButton(type: .system)
-		d.setTitle("- \(disls)", for: .normal)
-		if mine == 1 { d.setTitleColor(Theme.red, for: .normal) }
-		d.onTap {
-			vote(J, box, id, sendType, stateCh, 1)
-		}
-
-		box.addArrangedSubview(l)
-		box.addArrangedSubview(d)
-	}
-
-	private static func vote(_ J: JailContext, _ box: UIStackView, _ id: Int,
-							 _ sendType: Int, _ stateCh: Int, _ dislike: Int) {
-		guard J.context != nil else { return }
-		guard (AppState.thisUser["isActive"] as? Int) == 1 else { return }
-		let mounted = J.context
-		let path = dislike == 1 ? "dislike" : "like"
-		Http.go("POST", AppState.sData[1] + path + AppState.php,
-				"ide=\(id)&type=\(sendType)") { data in
-			guard let data = data, data.hasPrefix("[") else { return }
-			guard let d = data.data(using: .utf8),
-			      let r = try? JSONSerialization.jsonObject(with: d) as? [Any] else { return }
-			LikesState.checker(stateCh, id, dislike)
-			guard J.context === mounted else { return }
-			likeBar(J, box, id, (r[safe: 0] as? Int) ?? 0, (r[safe: 1] as? Int) ?? 0, sendType, stateCh)
-		}
-	}
-
 	static func newsFull(_ J: JailContext, _ box: UIStackView, _ item: [Any]) {
 		let newsId = (item[safe: 0] as? Int) ?? 0
 
@@ -206,9 +162,8 @@ enum Renders {
 		}
 
 		let st = item[safe: 8] as? [Any]
-		let bar = UIStackView()
-		box.addArrangedSubview(bar)
-		likeBar(J, bar, newsId, (st?[safe: 0] as? Int) ?? 0, (st?[safe: 1] as? Int) ?? 0, 2, 2)
+		box.addArrangedSubview(Likes.bar(J, newsId, (st?[safe: 0] as? Int) ?? 0,
+										 (st?[safe: 1] as? Int) ?? 0, 2, 2))
 	}
 
 	static func comms(_ J: JailContext, _ col: UIStackView, _ a: [Any], _ newsId: Int, _ page: Int) {
@@ -241,8 +196,8 @@ enum Renders {
 			text.text = (item[safe: 2] as? String) ?? ""
 
 			let st = item[safe: 5] as? [Any]
-			let bar = UIStackView()
-			likeBar(J, bar, id, (st?[safe: 0] as? Int) ?? 0, (st?[safe: 1] as? Int) ?? 0, 5, 5)
+			let bar = Likes.bar(J, id, (st?[safe: 0] as? Int) ?? 0,
+								(st?[safe: 1] as? Int) ?? 0, 5, 5)
 
 			row.addArrangedSubview(name)
 			row.addArrangedSubview(when)
