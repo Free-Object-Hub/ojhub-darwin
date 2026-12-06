@@ -22,6 +22,9 @@ final class MainViewController: UIViewController {
 
 		// navigation bar для prompt (subtitle)
 		navigationController?.navigationBar.prefersLargeTitles = false
+		let edge = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(onEdgePan(_:)))
+		edge.edges = .left
+		view.addGestureRecognizer(edge)
 	}
 
 	override func viewDidAppear(_ animated: Bool) {
@@ -41,6 +44,12 @@ final class MainViewController: UIViewController {
 	override func viewDidDisappear(_ animated: Bool) {
 		super.viewDidDisappear(animated)
 		JailRuntime.onViewControllerDisappear(self)
+	}
+
+	@objc private func onEdgePan(_ g: UIScreenEdgePanGestureRecognizer) {
+		if g.state == .ended && g.translation(in: view).x > 60 {
+			handleBack()
+		}
 	}
 
 	// iOS 15+ back button / gesture
