@@ -29,6 +29,14 @@ build() {
 		-o "$APP/OjHub" \
 		Sources/OjHub/*.swift
 	cp Info.plist "$APP/Info.plist"
+	xcrun actool Sources/OjHub/Assets.xcassets \
+		--compile "$APP" \
+		--platform iphonesimulator \
+		--minimum-deployment-target 15.0 \
+		--target-device iphone \
+		--app-icon AppIcon \
+		--output-partial-info-plist build/assets-info.plist >/dev/null
+	/usr/libexec/PlistBuddy -c "Merge build/assets-info.plist" "$APP/Info.plist"
 	plutil -lint "$APP/Info.plist"
 	echo "OK: $APP ($ARCH)"
 }
